@@ -1,7 +1,7 @@
 """Refresh the profile README from the account's pull requests.
 
 Reads every pull request the account has opened (GitHub search API), then
-writes assets/hero-{light,dark}.svg and the marked regions of README.md.
+writes assets/hero-{light,dark}.svg and the marked region of README.md.
 Standard library only.
 
     python3 scripts/build.py                 # live data
@@ -75,23 +75,6 @@ def merged_projects(prs):
                   key=lambda kv: (len(kv[1]), max(p["merged_at"] for p in kv[1])), reverse=True)
 
 
-def by_area(prs):
-    """[(area name, [repos])] for every project with a merged or open pull request.
-
-    Inside an area the order is the one written in profile.json; projects the
-    config does not know yet land in the last group, alphabetically.
-    """
-    repos = {p["repo"].lower(): p["repo"] for p in prs if p["state"] in ("merged", "open")}
-    out, known = [], set()
-    for a in CFG["areas"]:
-        known.update(r.lower() for r in a["repos"])
-        hit = [repos[r.lower()] for r in a["repos"] if r.lower() in repos]
-        if hit:
-            out.append((a["name"], hit))
-    rest = sorted((v for k, v in repos.items() if k not in known), key=lambda r: name(r).lower())
-    if rest:
-        out.append((CFG["other_area"], rest))
-    return out
 
 
 # ---------- header image ----------
@@ -143,16 +126,12 @@ def md_merged(merged):
     links = []
     for repo, ps in merged:
         url = ps[0]["url"] if len(ps) == 1 else pulls_url(repo, " is:merged")
-        links.append(f"[**{name(repo)}**]({url})" + (f" ({len(ps)} merged PRs)" if len(ps) > 1 else ""))
+        detail = [d for d in (CFG.get("notes", {}).get(repo), f"{len(ps)} merged PRs" if len(ps) > 1 else "") if d]
+        links.append(f"[**{name(repo)}**]({url})" + (f" ({', '.join(detail)})" if detail else ""))
     listed = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
     return f"Contributor to {listed}."
 
 
-def md_projects(areas):
-    return "\n".join(
-        f"- {area}: " + ", ".join(f"[{name(r)}]({pulls_url(r)})" for r in repos)
-        for area, repos in areas
-    )
 
 
 def replace_region(text, key, body):
@@ -168,7 +147,7 @@ def main():
     args = ap.parse_args()
     items = json.loads(Path(args.src).read_text(encoding="utf-8"))["items"] if args.src else fetch()
     prs = normalise(items)
-    merged, areas = merged_projects(prs), by_area(prs)
+    merged = merged_projects(prs)
 
     for theme in THEMES:
         (ROOT / "assets" / f"hero-{theme}.svg").write_text(hero(theme, merged), encoding="utf-8")
@@ -176,9 +155,8 @@ def main():
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     text = replace_region(text, "merged", md_merged(merged))
-    text = replace_region(text, "projects", md_projects(areas))
     readme.write_text(text, encoding="utf-8")
-    print(f"merged in {len(merged)} projects; {sum(len(r) for _, r in areas)} projects in all")
+    print(f"merged in {len(merged)} projects: " + ", ".join(f"{name(r)} {len(ps)}" for r, ps in merged))
 
 
 if __name__ == "__main__":
