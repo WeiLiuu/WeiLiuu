@@ -1,0 +1,79 @@
+{
+  "login": "WeiLiuu",
+  "name": "Wei Liu",
+  "tagline": "Machine learning engineer. Forecasting systems and open-source AI infrastructure.",
+  "areas": [
+    {
+      "name": "Forecasting and statistics",
+      "repos": [
+        "dmlc/xgboost",
+        "statsmodels/statsmodels",
+        "optuna/optuna",
+        "sktime/sktime",
+        "unit8co/darts",
+        "Nixtla/neuralforecast",
+        "Nixtla/statsforecast",
+        "scikit-learn-contrib/MAPIE",
+        "bashtage/arch",
+        "Nixtla/utilsforecast",
+        "frazane/scoringrules",
+        "autogluon/fev"
+      ]
+    },
+    {
+      "name": "Evaluation and metrics",
+      "repos": [
+        "EleutherAI/lm-evaluation-harness",
+        "open-compass/opencompass",
+        "embeddings-benchmark/mteb",
+        "Lightning-AI/torchmetrics",
+        "comet-ml/opik",
+        "huggingface/lighteval"
+      ]
+    },
+    {
+      "name": "LLM serving and inference",
+      "repos": [
+        "huggingface/transformers",
+        "ggml-org/llama.cpp",
+        "vllm-project/vllm",
+        "sgl-project/sglang",
+        "tile-ai/tilelang",
+        "jesdga95/basalt"
+      ]
+    },
+    {
+      "name": "Training, data and agents",
+      "repos": [
+        "run-llama/llama_index",
+        "hiyouga/LlamaFactory",
+        "stanfordnlp/dspy",
+        "huggingface/datasets",
+        "huggingface/sentence-transformers",
+        "pydantic/pydantic-ai",
+        "google/adk-python",
+        "areal-project/AReaL",
+        "PrimeIntellect-ai/prime-rl"
+      ]
+    }
+  ],
+  "other_area": "Other",
+  "display": {
+    "ggml-org/llama.cpp": "llama.cpp",
+    "google/adk-python": "Google ADK",
+    "EleutherAI/lm-evaluation-harness": "lm-evaluation-harness",
+    "open-compass/opencompass": "OpenCompass",
+    "embeddings-benchmark/mteb": "MTEB",
+    "unit8co/darts": "Darts",
+    "vllm-project/vllm": "vLLM",
+    "sgl-project/sglang": "SGLang",
+    "jesdga95/basalt": "Basalt",
+    "dmlc/xgboost": "XGBoost",
+    "optuna/optuna": "Optuna",
+    "comet-ml/opik": "Opik",
+    "stanfordnlp/dspy": "DSPy",
+    "run-llama/llama_index": "LlamaIndex",
+    "pydantic/pydantic-ai": "Pydantic AI",
+    "tile-ai/tilelang": "TileLang"
+  }
+}
