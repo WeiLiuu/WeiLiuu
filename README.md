@@ -10,7 +10,7 @@ Machine learning engineer. I build probabilistic forecasting and trading-decisio
 ### Open source
 
 <!-- merged:start -->
-Contributor to [**statsmodels**](https://github.com/statsmodels/statsmodels/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (time-series forecasting and prediction intervals, 3 merged PRs), [**Basalt**](https://github.com/jesdga95/basalt/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (LLM inference engine, 2 merged PRs) and [**torchmetrics**](https://github.com/Lightning-AI/torchmetrics/pull/3672) (evaluation metrics).
+Contributor to [**statsmodels**](https://github.com/statsmodels/statsmodels/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (time-series forecasting and prediction intervals, 4 merged PRs), [**XGBoost**](https://github.com/dmlc/xgboost/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (2 merged PRs), [**Basalt**](https://github.com/jesdga95/basalt/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (LLM inference engine, 2 merged PRs), [**arviz-stats**](https://github.com/arviz-devs/arviz-stats/pull/588), [**aeon**](https://github.com/aeon-toolkit/aeon/pull/4054) and [**torchmetrics**](https://github.com/Lightning-AI/torchmetrics/pull/3672) (evaluation metrics).
 <!-- merged:end -->
 
 Current focus: how LLM evaluation harnesses score answers, aggregate results and report uncertainty. Open reports and fixes are in [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai/issues?q=author%3AWeiLiuu), [MTEB](https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr%20author%3AWeiLiuu) and [torchmetrics](https://github.com/Lightning-AI/torchmetrics/pulls?q=is%3Apr%20author%3AWeiLiuu).
