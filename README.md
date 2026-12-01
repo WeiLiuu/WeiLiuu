@@ -5,7 +5,7 @@
 
 Machine learning engineer. I build probabilistic forecasting and trading-decision systems for electricity spot markets. My open-source work is about whether the numbers ML tools report are right: prediction intervals in forecasting libraries, and the scores and error bars that LLM evaluation harnesses produce.
 
-机器学习工程师，做电力现货市场的概率预测与交易决策系统。开源方向是核对机器学习工具给出的数字：预测库的预测区间，以及大模型评测框架的打分和误差范围。Inspect AI、XGBoost、statsmodels、MTEB、Basalt 等项目的贡献者。
+机器学习工程师，做电力现货市场的概率预测与交易决策系统。开源方向是AI Infra底层架构，预测库的预测区间，以及大模型评测框架的打分和误差范围。Inspect AI、XGBoost、statsmodels、MTEB、Basalt 等项目的贡献者。
 
 ### Open source
 
