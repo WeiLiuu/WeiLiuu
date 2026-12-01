@@ -2,10 +2,19 @@
   "login": "WeiLiuu",
   "name": "Wei Liu",
   "tagline": "Machine learning engineer. Probabilistic forecasting and evaluation correctness.",
+  "featured": [
+    "UKGovernmentBEIS/inspect_ai",
+    "dmlc/xgboost",
+    "statsmodels/statsmodels",
+    "embeddings-benchmark/mteb",
+    "jesdga95/basalt"
+  ],
   "notes": {
-    "statsmodels/statsmodels": "time-series forecasting and prediction intervals",
-    "jesdga95/basalt": "LLM inference engine",
-    "Lightning-AI/torchmetrics": "evaluation metrics"
+    "UKGovernmentBEIS/inspect_ai": "the UK AI Security Institute's framework for LLM evaluations",
+    "dmlc/xgboost": "the widely used gradient boosting library",
+    "statsmodels/statsmodels": "statistical models and time-series forecasting for Python",
+    "embeddings-benchmark/mteb": "the benchmark and leaderboard for text embedding models",
+    "jesdga95/basalt": "a local LLM inference engine for NVIDIA Blackwell GPUs"
   },
   "display": {
     "ggml-org/llama.cpp": "llama.cpp",
@@ -23,6 +32,8 @@
     "stanfordnlp/dspy": "DSPy",
     "run-llama/llama_index": "LlamaIndex",
     "pydantic/pydantic-ai": "Pydantic AI",
-    "tile-ai/tilelang": "TileLang"
+    "tile-ai/tilelang": "TileLang",
+    "UKGovernmentBEIS/inspect_ai": "Inspect AI",
+    "huggingface/sentence-transformers": "sentence-transformers"
   }
 }

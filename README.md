@@ -5,15 +5,23 @@
 
 Machine learning engineer. I build probabilistic forecasting and trading-decision systems for electricity spot markets. My open-source work is about whether the numbers ML tools report are right: prediction intervals in forecasting libraries, and the scores and error bars that LLM evaluation harnesses produce.
 
-机器学习工程师，做电力现货市场的概率预测与交易决策系统。开源方向是核对机器学习工具给出的数字：预测库的预测区间，以及大模型评测框架的打分和误差范围。statsmodels、Basalt、torchmetrics 贡献者。
+机器学习工程师，做电力现货市场的概率预测与交易决策系统。开源方向是核对机器学习工具给出的数字：预测库的预测区间，以及大模型评测框架的打分和误差范围。Inspect AI、XGBoost、statsmodels、MTEB、Basalt 等项目的贡献者。
 
 ### Open source
 
 <!-- merged:start -->
-Contributor to [**statsmodels**](https://github.com/statsmodels/statsmodels/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (time-series forecasting and prediction intervals, 4 merged PRs), [**XGBoost**](https://github.com/dmlc/xgboost/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (2 merged PRs), [**Basalt**](https://github.com/jesdga95/basalt/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged) (LLM inference engine, 2 merged PRs), [**AReaL**](https://github.com/areal-project/AReaL/pull/2015), [**skpro**](https://github.com/sktime/skpro/pull/1272), [**arviz-stats**](https://github.com/arviz-devs/arviz-stats/pull/588), [**aeon**](https://github.com/aeon-toolkit/aeon/pull/4054) and [**torchmetrics**](https://github.com/Lightning-AI/torchmetrics/pull/3672) (evaluation metrics).
+Contributor to:
+
+- [**Inspect AI**](https://github.com/UKGovernmentBEIS/inspect_ai/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged), the UK AI Security Institute's framework for LLM evaluations
+- [**XGBoost**](https://github.com/dmlc/xgboost/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged), the widely used gradient boosting library
+- [**statsmodels**](https://github.com/statsmodels/statsmodels/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged), statistical models and time-series forecasting for Python
+- [**MTEB**](https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged), the benchmark and leaderboard for text embedding models
+- [**Basalt**](https://github.com/jesdga95/basalt/pulls?q=is%3Apr%20author%3AWeiLiuu%20is%3Amerged), a local LLM inference engine for NVIDIA Blackwell GPUs
+
+Also contributed to [sentence-transformers](https://github.com/huggingface/sentence-transformers/pull/4471), [AReaL](https://github.com/areal-project/AReaL/pull/2015), [skpro](https://github.com/sktime/skpro/pull/1272), [arviz-stats](https://github.com/arviz-devs/arviz-stats/pull/588), [aeon](https://github.com/aeon-toolkit/aeon/pull/4054) and [torchmetrics](https://github.com/Lightning-AI/torchmetrics/pull/3672).
 <!-- merged:end -->
 
-Current focus: how LLM evaluation harnesses score answers, aggregate results and report uncertainty. Open reports and fixes are in [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai/issues?q=author%3AWeiLiuu), [MTEB](https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr%20author%3AWeiLiuu) and [torchmetrics](https://github.com/Lightning-AI/torchmetrics/pulls?q=is%3Apr%20author%3AWeiLiuu).
+Current focus: how LLM evaluation harnesses score answers, aggregate results and report uncertainty, mostly in [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai/pulls?q=is%3Apr%20author%3AWeiLiuu) and [MTEB](https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr%20author%3AWeiLiuu), and serving in the [Basalt](https://github.com/jesdga95/basalt/pulls?q=is%3Apr%20author%3AWeiLiuu) inference engine.
 
 ### Experience
 

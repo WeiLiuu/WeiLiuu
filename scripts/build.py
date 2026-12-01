@@ -66,13 +66,16 @@ def name(repo):
 
 
 def merged_projects(prs):
-    """[(repo, [merged prs])], most merged first, then most recent merge first."""
+    """[(repo, [merged prs])]: projects listed in profile.json "featured" first, in that order;
+    the rest by most merged, then most recent merge."""
     by_repo = {}
     for p in prs:
         if p["state"] == "merged":
             by_repo.setdefault(p["repo"], []).append(p)
-    return sorted(by_repo.items(),
-                  key=lambda kv: (len(kv[1]), max(p["merged_at"] for p in kv[1])), reverse=True)
+    featured = CFG.get("featured", [])
+    rank = lambda kv: (featured.index(kv[0]) if kv[0] in featured else len(featured),
+                       -len(kv[1]), -max(int(re.sub(r"\D", "", p["merged_at"])) for p in kv[1]))
+    return sorted(by_repo.items(), key=rank)
 
 
 
@@ -120,16 +123,30 @@ def pulls_url(repo, extra=""):
     return f"https://github.com/{repo}/pulls?q={q}"
 
 
+def project_url(repo, ps):
+    return ps[0]["url"] if len(ps) == 1 else pulls_url(repo, " is:merged")
+
+
+def join(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
 def md_merged(merged):
+    """Featured projects one per line with what the project is; the rest in one sentence. No PR counts."""
     if not merged:
         return ""
-    links = []
-    for repo, ps in merged:
-        url = ps[0]["url"] if len(ps) == 1 else pulls_url(repo, " is:merged")
-        detail = [d for d in (CFG.get("notes", {}).get(repo), f"{len(ps)} merged PRs" if len(ps) > 1 else "") if d]
-        links.append(f"[**{name(repo)}**]({url})" + (f" ({', '.join(detail)})" if detail else ""))
-    listed = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
-    return f"Contributor to {listed}."
+    featured = [(r, ps) for r, ps in merged if r in CFG.get("featured", [])]
+    rest = [(r, ps) for r, ps in merged if r not in CFG.get("featured", [])]
+    rest_links = [f"[{name(r)}]({project_url(r, ps)})" for r, ps in rest]
+    if not featured:
+        return f"Contributor to {join(rest_links)}."
+    lines = ["Contributor to:", ""]
+    for repo, ps in featured:
+        note = CFG.get("notes", {}).get(repo)
+        lines.append(f"- [**{name(repo)}**]({project_url(repo, ps)})" + (f", {note}" if note else ""))
+    if rest_links:
+        lines += ["", f"Also contributed to {join(rest_links)}."]
+    return "\n".join(lines)
 
 
 
